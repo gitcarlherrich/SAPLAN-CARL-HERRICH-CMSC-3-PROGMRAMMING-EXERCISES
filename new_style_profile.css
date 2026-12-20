@@ -1,0 +1,198 @@
+
+:root {
+    --navy: #020d5b;
+    --deep: #09006d;
+    --gold: #ffa600;
+    --sky: #dbeafe;
+    --text: #1f2937;
+    --bg: #f4f6fb;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background-color: var(--bg);
+    line-height: 1.6;
+}
+
+header, main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    border-bottom: 2px solid var(--navy);
+}
+
+h1 {
+    margin: 0 0 15px;
+    color: var(--navy);
+}
+
+h2 {
+    margin-top: 0;
+    text-align: center;
+    font-size: 32px;
+    color: var(--gold);
+}
+
+h3 { text-align: center; }
+
+section {
+    margin-bottom: 25px;
+    padding: 25px;
+    background-color: white;
+    border: 2px solid var(--navy);
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #0002;
+}
+
+#intro {
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.tagline {
+    margin: 0 0 10px;
+    padding: 10px 15px;
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--gold);
+    background-color: var(--deep);
+    border-radius: 8px;
+}
+
+small.quote {
+    display: inline-block;
+    margin: 5px;
+    padding: 6px 12px;
+    background-color: var(--sky);
+    border-radius: 20px;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+li {
+    position: relative;
+    padding: 8px 12px 8px 36px;
+    border-radius: 8px;
+}
+
+/* 
+   1. PSEUDO-CLASSES (select an element by state or position)
+*/
+a:link { color: var(--navy); }
+a:visited { color: #6b21a8; }
+
+li:first-child { font-weight: bold; }
+li:nth-child(even) { background-color: #f1f5ff; }
+
+/* 
+   2. :hover, :active, :focus
+ */
+a:hover { color: #c2410c; }
+a:active { color: #dc2626; }
+a:focus {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+li:hover { background-color: var(--sky); }
+
+/* 
+   3. :target (section opened by a nav link)
+*/
+section:target {
+    background-color: #fff8e1;
+    border-color: var(--gold);
+}
+
+/* 
+   4. PSEUDO-ELEMENTS
+ */
+/* first-line - first rendered line of the tagline */
+.tagline::first-line {
+    letter-spacing: 1px;
+}
+
+/*first-letter - first character of the tagline */
+.tagline::first-letter {
+    font-size: 36px;
+    color: white;
+}
+
+/* ::selection - text highlighted by the user */
+::selection {
+    background-color: var(--gold);
+    color: var(--navy);
+}
+
+/* ::before - custom bullet for list items */
+li::before {
+    content: "\2726";
+    position: absolute;
+    left: 12px;
+    color: var(--gold);
+}
+
+/* 
+   5. ATTRIBUTE SELECTORS (^=, $=, *=)
+ */
+/* value starts with "#": internal links styled as buttons */
+a[href^="#"] {
+    display: inline-block;
+    margin: 0 4px;
+    padding: 6px 16px;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--navy);
+    background-color: var(--sky);
+    border-radius: 20px;
+}
+
+a[href^="#"]:hover {
+    color: white;
+    background-color: var(--navy);
+}
+
+a[href^="#"]:active {
+    color: var(--navy);
+    background-color: var(--gold);
+}
+
+/* value starts with "https": arrow after external links */
+a[href^="https"]::after {
+    content: " \2197";
+}
+
+/* value ends with ".pdf": marks downloadable files */
+a[href$=".pdf"] {
+    font-weight: bold;
+    text-decoration: underline dotted;
+}
+
+/* value contains "pinterest": bold Pinterest link */
+a[href*="pinterest"] {
+    font-weight: bold;
+}
+
+/*  
+   SMALL SCREENS
+ */
+@media (max-width: 600px) {
+    .tagline { font-size: 20px; }
+    h2 { font-size: 26px; }
+}
